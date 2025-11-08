@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Widget Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      border-bottom: 1px solid #eaeaea;
+      padding-bottom: 10px;
+    }
+    .demo-section {
+      margin-bottom: 30px;
+      padding: 20px;
+      border: 1px solid #eaeaea;
+      border-radius: 5px;
+    }
+    .code-block {
+      background: #f7f7f7;
+      padding: 15px;
+      border-radius: 5px;
+      overflow: auto;
+      font-family: monospace;
+    }
+    button {
+      background: #0070f3;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005cca;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+    .theme-dark {
+      background: #222;
+      color: #eee;
+    }
+    .scroll-content {
+      height: 2000px;
+      background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .scroll-content p {
+      margin: 20px 0;
+      font-size: 18px;
+    }
+  </style>
+  <link rel="stylesheet" href="/dist/support-widget.css">
+</head>
+<body>
+  <h1>Support Widget Demo</h1>
+  
+  <div class="demo-section">
+    <h2>Basic Integration</h2>
+    <p>The Support Widget is automatically initialized with default settings when the page loads. Look for the floating button in the bottom-right corner.</p>
+    
+    <div class="code-block">
+      <pre><code>// Add these scripts to your HTML
+&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://yourdomain.com/support-widget.umd.js"&gt;&lt;/script&gt;
+
+// Initialize the widget
+&lt;script&gt;
+  SupportWidget.init({ shopId: 'your_shop_id' });
+&lt;/script&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="scroll-content">
+    <p>Scroll down to see the floating support button in action!</p>
+    <p>↓</p>
+    <p>↓</p>
+    <p>↓</p>
+    <p>The button will stay fixed on the screen as you scroll</p>
+    <p>↓</p>
+    <p>↓</p>
+    <p>↓</p>
+    <p>Try scrolling back up!</p>
+    <p>↑</p>
+    <p>↑</p>
+    <p>↑</p>
+  </div>
+  
+  <div class="demo-section">
+    <h2>Customize Widget</h2>
+    <p>The widget can be customized with different options:</p>
+    
+    <div class="controls">
+      <button id="positionLeft">Position Left</button>
+      <button id="positionRight">Position Right</button>
+      <button id="themeLight">Light Theme</button>
+      <button id="themeDark">Dark Theme</button>
+      <button id="destroyWidget">Remove Widget</button>
+      <button id="initWidget">Re-Initialize</button>
+    </div>
+    
+    <div class="code-block">
+      <pre><code>// Initialize with custom options
+SupportWidget.init({
+  shopId: 'your_shop_id',
+  position: 'bottom-left', // 'bottom-right' is default
+  theme: 'dark' // 'light' is default
+});
+
+// Remove the widget
+SupportWidget.destroy();</code></pre>
+    </div>
+  </div>
+  
+  <div class="demo-section theme-dark">
+    <h2 style="color: white;">Integration with Shopify</h2>
+    <p>Add the widget to your Shopify app by including the following code in your app's frontend:</p>
+    
+    <div class="code-block">
+      <pre><code>// In your Shopify app
+import "@shopify/polaris/build/esm/styles.css";
+import { AppProvider } from "@shopify/polaris";
+
+// Add the support widget scripts in your HTML template
+&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://yourdomain.com/support-widget.umd.js"&gt;&lt;/script&gt;
+
+// Initialize in your component's useEffect
+useEffect(() => {
+  if (window.SupportWidget) {
+    window.SupportWidget.init({ 
+      shopId: shop, 
+      apiKey: apiKey 
+    });
+  }
+  
+  return () => {
+    if (window.SupportWidget) {
+      window.SupportWidget.destroy();
+    }
+  };
+}, [shop, apiKey]);</code></pre>
+    </div>
+  </div>
+  
+  <!-- Load React dependencies -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  
+  <!-- Load the widget from local development server -->
+  <script>
+    // Debug logging
+    console.log('Loading widget script...');
+    
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = () => {
+          console.log('Script loaded successfully:', src);
+          resolve();
+        };
+        script.onerror = (error) => {
+          console.error('Failed to load script:', src, error);
+          reject(error);
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    function loadStyle(href) {
+  return new Promise((resolve, reject) => {
+    const l = document.createElement('link');
+    l.rel  = 'stylesheet';
+    l.href = href;
+    l.onload  = () => resolve();
+    l.onerror = reject;
+    document.head.appendChild(l);
+  });
+}
+
+    async function initializeWidget() {
+      try {
+        // Load the widget script
+        await loadScript('/dist/support-widget.umd.js');
+        await loadStyle('/dist/style.css');
+        
+        
+        // Wait a bit to ensure the script is fully loaded
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
+        if (window.SupportWidget) {
+          console.log('Initializing widget...');
+          SupportWidget.init({ 
+            shopId: 'demo_shop_123',
+            position: 'bottom-right',
+            theme: 'light'
+          });
+          console.log('Widget initialized successfully');
+        } else {
+          console.error('SupportWidget not found after script load');
+        }
+      } catch (error) {
+        console.error('Failed to initialize widget:', error);
+      }
+    }
+
+    // Start initialization when DOM is loaded
+    window.addEventListener('DOMContentLoaded', initializeWidget);
+    
+    // Control buttons
+    document.getElementById('positionLeft').addEventListener('click', function() {
+      SupportWidget.destroy();
+      SupportWidget.init({ 
+        shopId: 'demo_shop_123',
+        position: 'bottom-left',
+        theme: 'light'
+      });
+    });
+    
+    document.getElementById('positionRight').addEventListener('click', function() {
+      console.log('Position right clicked');
+      SupportWidget.destroy();
+      SupportWidget.init({ 
+        shopId: 'demo_shop_123',
+        position: 'bottom-right',
+        theme: 'light'
+      });
+    });
+    
+    document.getElementById('themeLight').addEventListener('click', function() {
+      SupportWidget.destroy();
+      SupportWidget.init({ 
+        shopId: 'demo_shop_123',
+        position: 'bottom-right',
+        theme: 'light'
+      });
+    });
+    
+    document.getElementById('themeDark').addEventListener('click', function() {
+      SupportWidget.destroy();
+      SupportWidget.init({ 
+        shopId: 'demo_shop_123',
+        position: 'bottom-right',
+        theme: 'dark'
+      });
+    });
+    
+    document.getElementById('destroyWidget').addEventListener('click', function() {
+      SupportWidget.destroy();
+    });
+    
+    document.getElementById('initWidget').addEventListener('click', function() {
+      SupportWidget.init({ 
+        shopId: 'demo_shop_123',
+        position: 'bottom-right',
+        theme: 'light'
+      });
+    });
+  </script>
+</body>
+</html> 

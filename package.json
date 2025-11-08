@@ -1,0 +1,29 @@
+{
+  "name": "support-widget",
+  "version": "1.0.0",
+  "description": "A support widget with chat functionality",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "seed-vercel:firebase": "ts-node --project tsconfig.scripts.json src/scripts/@seedFirebase.ts",
+    "seed:supabase": "ts-node --project tsconfig.scripts.json src/scripts/@seedSupabase.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.79.0",
+    "dotenv": "^16.5.0",
+    "lucide-react": "^0.513.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/firebase": "^3.2.3",
+    "@types/react": "^18.2.55",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.0"
+  }
+}
